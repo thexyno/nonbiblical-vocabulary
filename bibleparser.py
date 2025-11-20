@@ -1,9 +1,12 @@
 import re, json
+import sys
+
+version = sys.argv[1]
 # instantiate empty dictionary for the file we're parsing
 dictionary = dict()
 #
 # open the unparsed version of the file
-unparsed_file = open('./unparsed/kjv.txt', 'r', encoding='utf-8-sig')
+unparsed_file = open(f'./unparsed/{version}.txt', 'r', encoding='utf-8-sig')
 
 # extract lines from the unparsed file into memory
 lines = unparsed_file.readlines()
@@ -11,7 +14,7 @@ lines = unparsed_file.readlines()
 # iterate over lines
 for line_idx, line in enumerate(lines):
     # remove the chapter/verse reference from the line
-    text = line.split('\t')[1]
+    text = line # line.split('\t')[1]
     # remove all special characters, force all letters to lowercase, split into an array of these processed words
     no_spc_text = re.sub(r"[^a-zA-Z']+", ' ', text).lower().split()
     # iterate over each word in the array of processed words, storing the word's first found verse
@@ -28,11 +31,11 @@ for line_idx, line in enumerate(lines):
 unparsed_file.close()
 
 # open the parsed file, erasing all previous contents
-with open('./parsed/kjv.js', 'w') as outfile:
+with open(f'./parsed/{version}.js', 'w') as outfile:
     # dump contents of dictionary to file
-    outfile.write("var KJV_dict = ")
+    outfile.write(f"var {version}_dict = ")
     json.dump(dictionary, outfile, ensure_ascii=False)
-    outfile.write (";\n var KJV_text = ")
+    outfile.write (f";\n var {version}_text = ")
     json.dump(lines, outfile)
 
 # file will automatically close

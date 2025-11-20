@@ -9,6 +9,14 @@ $(document).ready(function(){
           var dict = ASV_dict;
           var text = ASV_text;
         }
+        if ($("#pridisc").is(':checked')) {
+          var dict = pridisc_dict;
+          var text = pridisc_text;
+        }
+        if ($("#satanic").is(':checked')) {
+          var dict = satanic_dict;
+          var text = satanic_text;
+        }
         var total_words = 0;
         var good_words = 0;
         // fetch the textarea's contents
@@ -30,7 +38,7 @@ $(document).ready(function(){
                     // isolate the reference of the verse
                     var tooltip_title = "<b>" + text[dict[word]].split("\t")[0] + "</b><hr>";
                     // isolate the text of the verse
-                    var tooltip_text = text[dict[word]].split("\t")[1];
+                    var tooltip_text = text[dict[word]];
                     // split the text into words and non-words, so we can accurately highlight the target word, regardless of punctuation
                     // we're not using lookaheads/lookbehinds for things like parentheses or punctiation, because not all browsers support lookbehinds
                     // so instead we're doing this like cavemen
